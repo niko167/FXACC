@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FXAZ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.9)), url('https://k.top4top.io/p_35520hk191.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: rgba(0, 0, 0, 0.9);
+            border-bottom: 2px solid #ff0000;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar.hidden {
+            transform: translateY(-100%);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-logo img {
+            height: 40px;
+            margin-right: 10px;
+            border-radius: 5px;
+        }
+
+        .nav-logo h1 {
+            font-size: 22px;
+            color: #ff0000;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 20px;
+        }
+
+        .nav-menu a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            background: rgba(255, 0, 0, 0.3);
+            color: #ffcccc;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(0, 0, 0, 0.85);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+            border: 1px solid #ff0000;
+            margin: 100px auto;
+            transition: margin 0.3s ease;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid #ff0000;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.7);
+            margin-bottom: 15px;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            color: #ff0000;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .logo p {
+            color: #cccccc;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ff4d4d;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid #ff0000;
+            border-radius: 5px;
+            color: #fff;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+            background: rgba(255, 0, 0, 0.15);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(45deg, #ff0000, #800000);
+            border: none;
+            border-radius: 5px;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: linear-gradient(45deg, #ff3333, #990000);
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .bug-options, .ddos-methods {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .bug-option, .ddos-method {
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid #ff0000;
+            border-radius: 5px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .bug-option:hover, .bug-option.selected,
+        .ddos-method:hover, .ddos-method.selected {
+            background: rgba(255, 0, 0, 0.3);
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .loading {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 0, 0, 0.3);
+            border-radius: 50%;
+            border-top-color: #ff0000;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .success-checkmark {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 20px;
+        }
+
+        .check-icon {
+            width: 50px;
+            height: 50px;
+            position: relative;
+            border-radius: 50%;
+            box-sizing: content-box;
+            border: 4px solid #ff0000;
+        }
+
+        .check-icon::before {
+            top: 3px;
+            left: -2px;
+            transform: rotate(45deg);
+            transform-origin: 100% 50%;
+            border-radius: 0 0 0 50px;
+        }
+
+        .check-icon::after {
+            top: 0;
+            left: 10px;
+            transform: rotate(-45deg);
+            transform-origin: 0 50%;
+            border-radius: 50px 0 0 0;
+            animation: rotate-circle 1s ease-in;
+        }
+
+        .check-icon::before, .check-icon::after {
+            content: '';
+            height: 30px;
+            position: absolute;
+            background: #1a0000;
+            transform-origin: left;
+            border-radius: 0;
+        }
+
+        .check-icon .icon-line {
+            height: 5px;
+            background-color: #ff0000;
+            display: block;
+            border-radius: 2px;
+            position: absolute;
+            z-index: 10;
+        }
+
+        .check-icon .icon-line.line-tip {
+            top: 28px;
+            left: 7px;
+            width: 15px;
+            transform: rotate(45deg);
+            animation: icon-line-tip 0.75s;
+        }
+
+        .check-icon .icon-line.line-long {
+            top: 24px;
+            right: 3px;
+            width: 25px;
+            transform: rotate(-45deg);
+            animation: icon-line-long 0.75s;
+        }
+
+        @keyframes rotate-circle {
+            0% { transform: rotate(-45deg); }
+            5% { transform: rotate(-45deg); }
+            12% { transform: rotate(-405deg); }
+            100% { transform: rotate(-405deg); }
+        }
+
+        @keyframes icon-line-tip {
+            0% { width: 0; left: 1px; top: 19px; }
+            54% { width: 0; left: 1px; top: 19px; }
+            70% { width: 20px; left: -4px; top: 18px; }
+            84% { width: 11px; left: 8px; top: 25px; }
+            100% { width: 15px; left: 7px; top: 28px; }
+        }
+
+        @keyframes icon-line-long {
+            0% { width: 0; right: 11px; top: 22px; }
+            65% { width: 0; right: 11px; top: 22px; }
+            84% { width: 30px; right: -3px; top: 16px; }
+            100% { width: 25px; right: 3px; top: 24px; }
+        }
+
+        .chat-ai-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #ff0000, #800000);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 999;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .chat-ai-button.hidden {
+            opacity: 0;
+            transform: translateY(100px);
+            pointer-events: none;
+        }
+
+        .chat-ai-button:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Styles untuk carousel */
+        .carousel {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ff0000;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+        }
+        
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 100%;
+        }
+        
+        .carousel-item {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .carousel-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            text-align: center;
+            color: #ff4d4d;
+            font-weight: bold;
+        }
+        
+        .carousel-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 0, 0, 0.5);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: 0.3s ease;
+            opacity: 0.7;
+        }
+        
+        .carousel-control:hover {
+            background: rgba(255, 0, 0, 0.8);
+            opacity: 1;
+        }
+        
+        .carousel-control.prev {
+            left: 10px;
+        }
+        
+        .carousel-control.next {
+            right: 10px;
+        }
+        
+        .carousel-indicators {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 5px;
+        }
+        
+        .carousel-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+        
+        .carousel-indicator.active {
+            background: #ff0000;
+        }
+
+        /* Terminal style untuk DDoS */
+        .terminal {
+            background: #000;
+            color: #0f0;
+            font-family: monospace;
+            padding: 15px;
+            height: 200px;
+            overflow-y: auto;
+            border-radius: 5px;
+            margin-top: 20px;
+            border: 1px solid #ff0000;
+            font-size: 12px;
+        }
+
+        .terminal-line {
+            margin-bottom: 5px;
+            line-height: 1.4;
+        }
+
+        .terminal-command {
+            color: #0ff;
+        }
+
+        .terminal-response {
+            color: #0f0;
+        }
+
+        .terminal-error {
+            color: #f00;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ff0000;
+        }
+
+        .nav-tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            background: rgba(255, 0, 0, 0.1);
+            margin: 0 5px;
+            border-radius: 5px 5px 0 0;
+            transition: all 0.3s ease;
+            flex: 1;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .nav-tab.active {
+            background: rgba(255, 0, 0, 0.3);
+            border-bottom: 3px solid #ff0000;
+        }
+
+        .nav-tab:hover {
+            background: rgba(255, 0, 0, 0.2);
+        }
+
+        /* Alert styles */
+        .alert {
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .alert-error {
+            background: rgba(255, 0, 0, 0.2);
+            border: 1px solid #ff0000;
+            color: #ff9999;
+        }
+
+        .alert-success {
+            background: rgba(0, 255, 0, 0.2);
+            border: 1px solid #00ff00;
+            color: #99ff99;
+        }
+
+        @media (max-width: 768px) {
+            .bug-options, .ddos-methods {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                flex-direction: column;
+                padding: 10px;
+            }
+
+            .nav-menu {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-menu li {
+                margin: 5px;
+            }
+
+            .container {
+                margin: 80px auto;
+                padding: 20px;
+                max-width: 90%;
+            }
+            
+            .carousel {
+                height: 150px;
+            }
+
+            .nav-tab {
+                padding: 8px 10px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-logo h1 {
+                font-size: 18px;
+            }
+
+            .logo h1 {
+                font-size: 24px;
+            }
+
+            .logo img {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar hidden" id="navbar">
+        <div class="nav-logo">
+            <img src="https://j.top4top.io/p_35279xohr1.jpg" alt="Logo FXA">
+            <h>FXA CRASHER</h1>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#home"></a></li>
+            <li><a href="#features"></a></li>
+            <li><a href="#premium"></a></li>
+            <li><a href="#support"></a></li>
+        </ul>
+    </nav>
+
+    <!-- Login Page -->
+    <div class="container" id="login-page">
+        <div class="logo">
+            <img src="https://k.top4top.io/p_3552on3cu1.jpg" alt="Logo FXA">
+            <h1>FXA CRASHER</h1>
+            <p>buy Premium @Reyxyxyxyc</p>
+        </div>
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Masukkan username">
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Masukkan password">
+        </div>
+        <button class="btn" id="login-btn">LOGIN</button>
+    </div>
+
+    <!-- Main Page (Awalnya Disembunyikan) -->
+    <div class="container hidden" id="main-page">
+        <div class="nav-tabs">
+            <div class="nav-tab active" data-tab="whatsapp">WhatsApp Bug</div>
+            <div class="nav-tab" data-tab="ddos">DDoS Web</div>
+        </div>
+        
+        <!-- WhatsApp Bug Tab Content -->
+        <div id="whatsapp-tab">
+            <div class="logo">
+                <h1>FXA CRASHER</h1>
+                <p>Pilih jenis bug dan masukkan nomor target</p>
+            </div>
+            
+            <!-- Carousel untuk informasi/foto -->
+            <div class="carousel" id="info-carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item">
+                        <img src="https://j.top4top.io/p_3552s3u9m1.jpg" alt="Info 1">
+                        <div class="carousel-caption"></div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://i.top4top.io/p_3552uogw51.jpg" alt="Info 2">
+                        <div class="carousel-caption"></div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://d.top4top.io/p_3552ikmsp1.jpg" alt="Info 3">
+                        <div class="carousel-caption"> </div>
+                    </div>
+                </div>
+                <button class="carousel-control prev">&#10094;</button>
+                <button class="carousel-control next">&#10095;</button>
+                <div class="carousel-indicators"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Masukkan Nomor WhatsApp</label>
+                <input type="text" id="phone" placeholder="Contoh: 628123456789">
+            </div>
+
+            <div class="bug-options">
+                <div class="bug-option" data-bug="ios-crash">IOS CRASH</div>
+                <div class="bug-option" data-bug="invis">INVIS</div>
+                <div class="bug-option" data-bug="fxaa-hard">FXAA HARD</div>
+                <div class="bug-option" data-bug="spam-cal">SPAM CAL</div>
+                <div class="bug-option" data-bug="crash">CRASH</div>
+                <div class="bug-option" data-bug="forclose">FORCLOSE</div>
+                <div class="bug-option" data-bug="ui-crash">UI CRASH</div>
+                <div class="bug-option" data-bug="andro-crash">ANDRO CRASH</div>
+                <div class="bug-option" data-bug="spam-chat">SPAM CHAT</div>
+                <div class="bug-option" data-bug="spam-otp">SPAM OTP</div>
+                <div class="bug-option" data-bug="spam-block">SPAM BLOCK</div>
+                <div class="bug-option" data-bug="ban-testing">BAN(TESTING)</div>
+                <div class="bug-option" data-bug="bug-random">BUG RANDOM</div>
+            </div>
+
+            <button class="btn" id="send-btn">KIRIM BUG</button>
+        </div>
+        
+        <!-- DDoS Web Tab Content (Awalnya Disembunyikan) -->
+        <div id="ddos-tab" class="hidden">
+            <div class="logo">
+                <h1>FXA DDoS WEB</h1>
+                <p> Serangan DDoS</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="target-url">URL Target</label>
+                <input type="text" id="target-url" placeholder="Masukkan URL website (contoh: https://example.com)">
+            </div>
+            
+            <div class="ddos-methods">
+                <div class="ddos-method" data-method="http-flood">HTTP FLOOD</div>
+                <div class="ddos-method" data-method="slowloris">SLOWLORIS</div>
+            </div>
+            
+            <button class="btn" id="start-ddos-btn">MULAI SERANGAN</button>
+            <button class="btn hidden" id="stop-ddos-btn">HENTIKAN SERANGAN</button>
+            
+            <div class="terminal" id="ddos-terminal">
+                <div class="terminal-line">[FXA DDoS Terminal] - Siap menerima perintah</div>
+                <div class="terminal-line">Gunakan dengan bijak</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Page (Awalnya Disembunyikan) -->
+    <div class="container hidden" id="loading-page">
+        <div class="logo">
+            <h1>MEMPROSES BUG</h1>
+            <p>Harap tunggu sebentar...</p>
+        </div>
+        <div class="loading">
+            <div class="spinner"></div>
+            <p>Sedang mengirim bug ke target...</p>
+        </div>
+    </div>
+
+    <!-- Success Page (Awalnya Disembunyikan) -->
+    <div class="container hidden" id="success-page">
+        <div class="logo">
+            <h1>BUG TERKIRIM</h1>
+            <p>Proses berhasil!</p>
+        </div>
+        <div class="loading">
+            <div class="success-checkmark">
+                <div class="check-icon">
+                    <span class="icon-line line-tip"></span>
+                    <span class="icon-line line-long"></span>
+                </div>
+            </div>
+            <p>Bug berhasil dikirim ke target!</p>
+        </div>
+        <button class="btn" id="restart-btn">KIRIM BUG LAGI</button>
+    </div>
+
+    <!-- Chat AI Button (Awalnya Disembunyikan) -->
+    <div class="chat-ai-button hidden" id="chat-ai-btn">
+        <i class="fas fa-robot"></i>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elemen halaman
+            const loginPage = document.getElementById('login-page');
+            const mainPage = document.getElementById('main-page');
+            const loadingPage = document.getElementById('loading-page');
+            const successPage = document.getElementById('success-page');
+            
+            // Tab content
+            const whatsappTab = document.getElementById('whatsapp-tab');
+            const ddosTab = document.getElementById('ddos-tab');
+            const navTabs = document.querySelectorAll('.nav-tab');
+
+            // Navbar dan tombol AI
+            const navbar = document.getElementById('navbar');
+            const chatAiBtn = document.getElementById('chat-ai-btn');
+
+            // Tombol
+            const loginBtn = document.getElementById('login-btn');
+            const sendBtn = document.getElementById('send-btn');
+            const restartBtn = document.getElementById('restart-btn');
+            const startDdosBtn = document.getElementById('start-ddos-btn');
+            const stopDdosBtn = document.getElementById('stop-ddos-btn');
+
+            // Input
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            const phoneInput = document.getElementById('phone');
+            const targetUrlInput = document.getElementById('target-url');
+
+            // Opsi bug
+            const bugOptions = document.querySelectorAll('.bug-option');
+            const ddosMethods = document.querySelectorAll('.ddos-method');
+            let selectedBug = null;
+            let selectedDdosMethod = null;
+            
+            // Terminal
+            const ddosTerminal = document.getElementById('ddos-terminal');
+            
+            // Variabel untuk simulasi DDoS
+            let ddosInterval = null;
+            let attackCount = 0;
+
+            // Kredensial login
+            const correctUsername = "FXACRASHER";
+            const correctPassword = "FXAMODVVIP.BUY.ANTIFREE.FGJJFDXB.IUYYY";
+
+            // Fungsi untuk menampilkan navbar dan tombol AI
+            function showNavbarAndAI() {
+                navbar.classList.remove('hidden');
+                chatAiBtn.classList.remove('hidden');
+            }
+
+            // Fungsi untuk menyembunyikan navbar dan tombol AI
+            function hideNavbarAndAI() {
+                navbar.classList.add('hidden');
+                chatAiBtn.classList.add('hidden');
+            }
+            
+            // Fungsi untuk menambahkan log ke terminal
+            function addTerminalLog(message, type = 'response') {
+                const logLine = document.createElement('div');
+                logLine.classList.add('terminal-line');
+                
+                if (type === 'command') {
+                    logLine.classList.add('terminal-command');
+                    logLine.innerHTML = `[root@fxaddos]# ${message}`;
+                } else if (type === 'error') {
+                    logLine.classList.add('terminal-error');
+                    logLine.innerHTML = `[ERROR] ${message}`;
+                } else {
+                    logLine.classList.add('terminal-response');
+                    logLine.innerHTML = `[INFO] ${message}`;
+                }
+                
+                ddosTerminal.appendChild(logLine);
+                ddosTerminal.scrollTop = ddosTerminal.scrollHeight;
+            }
+
+            // Event listener untuk login
+            loginBtn.addEventListener('click', function() {
+                if (usernameInput.value === correctUsername && passwordInput.value === correctPassword) {
+                    loginPage.classList.add('hidden');
+                    mainPage.classList.remove('hidden');
+                    showNavbarAndAI();
+                    initCarousel(); // Inisialisasi carousel setelah login
+                } else {
+                    alert('Username atau password salah!');
+                }
+            });
+
+            // Event listener untuk navigasi tab
+            navTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabName = this.getAttribute('data-tab');
+                    
+                    // Set active tab
+                    navTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show appropriate content
+                    if (tabName === 'whatsapp') {
+                        whatsappTab.classList.remove('hidden');
+                        ddosTab.classList.add('hidden');
+                        // Hentikan serangan DDoS jika sedang berjalan
+                        stopDdosAttack();
+                    } else if (tabName === 'ddos') {
+                        whatsappTab.classList.add('hidden');
+                        ddosTab.classList.remove('hidden');
+                    }
+                });
+            });
+
+            // Event listener untuk memilih bug
+            bugOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    bugOptions.forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedBug = this.getAttribute('data-bug');
+                });
+            });
+            
+            // Event listener untuk memilih metode DDoS
+            ddosMethods.forEach(method => {
+                method.addEventListener('click', function() {
+                    ddosMethods.forEach(m => m.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedDdosMethod = this.getAttribute('data-method');
+                });
+            });
+
+            // Event listener untuk mengirim bug
+            sendBtn.addEventListener('click', function() {
+                if (!phoneInput.value) {
+                    alert('Masukkan nomor WhatsApp terlebih dahulu!');
+                    return;
+                }
+
+                if (!selectedBug) {
+                    alert('Pilih jenis bug terlebih dahulu!');
+                    return;
+                }
+
+                mainPage.classList.add('hidden');
+                loadingPage.classList.remove('hidden');
+
+                // Simulasi proses pengiriman bug
+                setTimeout(function() {
+                    loadingPage.classList.add('hidden');
+                    successPage.classList.remove('hidden');
+                }, 3000);
+            });
+
+            // Event listener untuk mengirim ulang
+            restartBtn.addEventListener('click', function() {
+                successPage.classList.add('hidden');
+                mainPage.classList.remove('hidden');
+                phoneInput.value = '';
+                bugOptions.forEach(opt => opt.classList.remove('selected'));
+                selectedBug = null;
+            });
+            
+            // Event listener untuk memulai serangan DDoS
+            startDdosBtn.addEventListener('click', function() {
+                if (!targetUrlInput.value) {
+                    addTerminalLog('Masukkan URL target terlebih dahulu!', 'error');
+                    return;
+                }
+
+                if (!selectedDdosMethod) {
+                    addTerminalLog('Pilih metode serangan terlebih dahulu!', 'error');
+                    return;
+                }
+                
+                // Validasi URL
+                let targetUrl = targetUrlInput.value;
+                if (!targetUrl.startsWith('http://') && !targetUrl.startsWith('https://')) {
+                    targetUrl = 'https://' + targetUrl;
+                    targetUrlInput.value = targetUrl;
+                }
+                
+                // UI changes
+                startDdosBtn.classList.add('hidden');
+                stopDdosBtn.classList.remove('hidden');
+                
+                // Add terminal logs
+                addTerminalLog(`Memulai serangan ${selectedDdosMethod.toUpperCase()} ke ${targetUrl}`, 'command');
+                addTerminalLog('Menginisialisasi koneksi...');
+                
+                // Simulate attack preparation
+                setTimeout(() => {
+                    addTerminalLog('Membangun 1000 socket connection...');
+                    
+                    // Start the "attack" simulation
+                    startDdosSimulation(targetUrl, selectedDdosMethod);
+                }, 1500);
+            });
+            
+            // Event listener untuk menghentikan serangan DDoS
+            stopDdosBtn.addEventListener('click', function() {
+                stopDdosAttack();
+            });
+
+            // Event listener untuk chat AI
+            chatAiBtn.addEventListener('click', function() {
+                window.location.href = 'https://chatgpt.com/'; // Ganti dengan link yang diinginkan
+            });
+
+            // Fungsi untuk memulai simulasi DDoS
+            function startDdosSimulation(url, method) {
+                attackCount = 0;
+                
+                // Clear any existing interval
+                if (ddosInterval) {
+                    clearInterval(ddosInterval);
+                }
+                
+                // Start new simulation
+                ddosInterval = setInterval(() => {
+                    attackCount++;
+                    
+                    // Generate random IP for simulation
+                    const randomIp = `${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}`;
+                    
+                    if (method === 'http-flood') {
+                        addTerminalLog(`Mengirim permintaan HTTP #${attackCount} dari ${randomIp} -> ${url}/api/v1/data`);
+                        
+                        // Simulate random success/failure
+                        if (Math.random() > 0.7) {
+                            addTerminalLog(`Permintaan #${attackCount} timeout`, 'error');
+                        } else {
+                            addTerminalLog(`Response 200 OK dari ${url} (${Math.floor(Math.random() * 1000)}ms)`);
+                        }
+                    } else if (method === 'slowloris') {
+                        addTerminalLog(`Membuka koneksi Slowloris #${attackCount} dari ${randomIp} -> ${url}`);
+                        
+                        // Simulate keeping connection open
+                        if (attackCount % 5 === 0) {
+                            addTerminalLog(`Koneksi Slowloris #${attackCount-4} masih terbuka (${Math.floor(Math.random() * 400) + 100}s)`);
+                        }
+                    }
+                    
+                    // Simulate server response after some attacks
+                    if (attackCount === 15) {
+                        addTerminalLog(`Server ${url} mulai melambat (CPU: 95%)`, 'error');
+                    } else if (attackCount === 30) {
+                        addTerminalLog(`Server ${url} merespons sangat lambat`, 'error');
+                    } else if (attackCount === 45) {
+                        addTerminalLog(`SERVER ${url} DOWN! Serangan berhasil.`, 'command');
+                    }
+                    
+                    // Auto-stop after 50 attacks for demonstration
+                    if (attackCount >= 50) {
+                        stopDdosAttack();
+                        addTerminalLog('Serangan otomatis dihentikan setelah 50 permintaan', 'command');
+                    }
+                }, 500);
+            }
+            
+            // Fungsi untuk menghentikan serangan DDoS
+            function stopDdosAttack() {
+                if (ddosInterval) {
+                    clearInterval(ddosInterval);
+                    ddosInterval = null;
+                    addTerminalLog('Menghentikan semua serangan...', 'command');
+                    addTerminalLog(`Total ${attackCount} permintaan dikirim`);
+                }
+                
+                // UI changes
+                startDdosBtn.classList.remove('hidden');
+                stopDdosBtn.classList.add('hidden');
+            }
+
+            // Pastikan navbar dan AI disembunyikan saat pertama kali load
+            hideNavbarAndAI();
+            
+            // Fungsi untuk carousel
+            function initCarousel() {
+                const carouselInner = document.querySelector('.carousel-inner');
+                const items = document.querySelectorAll('.carousel-item');
+                const indicatorsContainer = document.querySelector('.carousel-indicators');
+                const prevBtn = document.querySelector('.carousel-control.prev');
+                const nextBtn = document.querySelector('.carousel-control.next');
+                
+                // Buat indikator
+                items.forEach((_, i) => {
+                    const indicator = document.createElement('div');
+                    indicator.classList.add('carousel-indicator');
+                    if (i === 0) indicator.classList.add('active');
+                    indicator.addEventListener('click', () => showSlide(i));
+                    indicatorsContainer.appendChild(indicator);
+                });
+                
+                // Inisialisasi state
+                let currentIndex = 0;
+                const totalItems = items.length;
+                let autoSlideInterval;
+                
+                // Fungsi untuk menampilkan slide tertentu
+                function showSlide(index) {
+                    // Pastikan index dalam range
+                    if (index >= totalItems) {
+                        currentIndex = 0;
+                    } else if (index < 0) {
+                        currentIndex = totalItems - 1;
+                    } else {
+                        currentIndex = index;
+                    }
+                    
+                    // Geser carousel
+                    carouselInner.style.transform = `translateX(-${currentIndex * 100}%)`;
+                    
+                    // Update indikator
+                    document.querySelectorAll('.carousel-indicator').forEach((indicator, i) => {
+                        if (i === currentIndex) {
+                            indicator.classList.add('active');
+                        } else {
+                            indicator.classList.remove('active');
+                        }
+                    });
+                }
+                
+                // Event listeners untuk tombol navigasi
+                prevBtn.addEventListener('click', () => {
+                    showSlide(currentIndex - 1);
+                    resetAutoSlide();
+                });
+                
+                nextBtn.addEventListener('click', () => {
+                    showSlide(currentIndex + 1);
+                    resetAutoSlide();
+                });
+                
+                // Fungsi untuk mereset auto slide
+                function resetAutoSlide() {
+                    clearInterval(autoSlideInterval);
+                    autoSlideInterval = setInterval(() => {
+                        showSlide(currentIndex + 1);
+                    }, 5000);
+                }
+                
+                // Auto slide setiap 5 detik
+                autoSlideInterval = setInterval(() => {
+                    showSlide(currentIndex + 1);
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>
